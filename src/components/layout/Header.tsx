@@ -1,0 +1,199 @@
+"use client";
+
+import Link from "next/link";
+import Image from "next/image";
+import { usePathname } from "next/navigation";
+import { useEffect, useState } from "react";
+import { HiMenu, HiX } from "react-icons/hi";
+import { siteConfig } from "@/lib/config";
+import { siteContent } from "@/lib/content";
+import { BrandIcon } from "@/components/icons/BrandIcon";
+import { Button } from "@/components/ui/Button";
+
+export function Header() {
+  const pathname = usePathname();
+  const isHome = pathname === "/";
+  const [scrolled, setScrolled] = useState(false);
+  const [open, setOpen] = useState(false);
+  const [active, setActive] = useState("#inicio");
+
+  const navHref = (href: string) => (isHome ? href : `/${href}`);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
+    if (!isHome) return;
+
+    const ids = siteContent.nav.map((item) => item.href.slice(1));
+    const sections = ids
+      .map((id) => document.getElementById(id))
+      .filter((el): el is HTMLElement => Boolean(el));
+
+    if (sections.length === 0) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+        if (visible) setActive(`#${visible.target.id}`);
+      },
+      { rootMargin: "-35% 0px -55% 0px", threshold: [0, 0.25, 0.5] },
+    );
+
+    sections.forEach((section) => observer.observe(section));
+    return () => observer.disconnect();
+  }, [isHome]);
+
+  useEffect(() => {
+    document.body.style.overflow = open ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [open]);
+
+  return (
+    <header
+      className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
+        scrolled || open
+          ? "bg-ink/95 backdrop-blur-md"
+          : "bg-gradient-to-b from-ink/90 to-transparent"
+      }`}
+    >
+      <div className="container-x flex h-24 items-center justify-between gap-4 lg:h-28">
+        <Link
+          href={navHref("#inicio")}
+          className="group flex items-center"
+          aria-label={siteContent.brand.name}
+          onClick={() => setOpen(false)}
+        >
+          <Image
+            src={siteContent.brand.logo}
+            alt={siteContent.brand.name}
+            width={400}
+            height={160}
+            priority
+            className="h-12 w-auto sm:h-14 lg:h-16"
+          />
+        </Link>
+
+        <nav
+          className="ml-6 mr-auto hidden items-center gap-1 lg:flex xl:ml-12"
+          aria-label="Principal"
+        >
+          {siteContent.nav.map((item) => {
+            const isActive = active === item.href;
+            return (
+              <Link
+                key={item.href}
+                href={navHref(item.href)}
+                className={`relative px-3 py-2 text-sm font-medium transition-colors ${
+                  isActive ? "text-gold-light" : "text-white/85 hover:text-gold-light"
+                }`}
+              >
+                {item.label}
+                <span
+                  className={`absolute inset-x-3 -bottom-1 h-0.5 bg-gold transition-transform duration-300 ${
+                    isActive ? "scale-x-100" : "scale-x-0"
+                  }`}
+                />
+              </Link>
+            );
+          })}
+        </nav>
+
+        <div className="hidden flex-col items-end gap-3 lg:flex">
+          <div className="flex items-center gap-4">
+            {siteConfig.socials.slice(0, 5).map((social) => (
+              <a
+                key={social.platform}
+                href={social.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={social.label}
+                className="text-white transition-colors hover:text-gold-light"
+              >
+                <BrandIcon platform={social.platform} className="h-[18px] w-[18px]" />
+              </a>
+            ))}
+          </div>
+          <Button
+            href={navHref(siteContent.hero.listenCta.href)}
+            variant="gold"
+            className="px-5 py-2.5 text-sm font-semibold"
+          >
+            {siteContent.hero.listenCta.label} <span aria-hidden="true">▶</span>
+          </Button>
+        </div>
+
+        <button
+          type="button"
+          className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-gold/50 text-gold-light lg:hidden"
+          aria-expanded={open}
+          aria-controls="mobile-menu"
+          aria-label={open ? "Fechar menu" : "Abrir menu"}
+          onClick={() => setOpen((value) => !value)}
+        >
+          {open ? <HiX className="h-6 w-6" /> : <HiMenu className="h-6 w-6" />}
+        </button>
+      </div>
+
+      <div
+        id="mobile-menu"
+        className={`overflow-hidden border-t border-line bg-ink/98 transition-[max-height,opacity] duration-300 lg:hidden ${
+          open ? "max-h-[calc(100dvh-6rem)] opacity-100" : "max-h-0 opacity-0"
+        }`}
+      >
+        <nav
+          className="container-x flex flex-col gap-1 py-4"
+          aria-label="Menu móvel"
+        >
+          {siteContent.nav.map((item) => (
+            <Link
+              key={item.href}
+              href={navHref(item.href)}
+              onClick={() => setOpen(false)}
+              className={`rounded-lg px-4 py-3 text-base font-medium transition-colors ${
+                active === item.href
+                  ? "bg-gold/10 text-gold-light"
+                  : "text-white/90 hover:bg-white/5 hover:text-gold-light"
+              }`}
+            >
+              {item.label}
+            </Link>
+          ))}
+          <div className="mt-4 flex items-center justify-between gap-4 border-t border-line pt-4">
+            <div className="flex items-center gap-4">
+              {siteConfig.socials.map((social) => (
+                <a
+                  key={social.platform}
+                  href={social.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={social.label}
+                  className="text-white/75 transition-colors hover:text-gold-light"
+                  onClick={() => setOpen(false)}
+                >
+                  <BrandIcon platform={social.platform} className="h-5 w-5" />
+                </a>
+              ))}
+            </div>
+            <Button
+              href={navHref(siteContent.hero.listenCta.href)}
+              variant="gold"
+              className="px-4 py-2.5 text-xs uppercase tracking-widest"
+              onClick={() => setOpen(false)}
+            >
+              {siteContent.hero.listenCta.label} <span aria-hidden="true">▶</span>
+            </Button>
+          </div>
+        </nav>
+      </div>
+    </header>
+  );
+}
