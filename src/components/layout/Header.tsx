@@ -192,6 +192,7 @@ export function Header() {
                   <BrandIcon platform={social.platform} className="h-5 w-5" />
                 </a>
               ))}
+              <LanguageSwitcher />
             </div>
             <div className="flex items-center gap-3">
               <Button
