@@ -40,7 +40,7 @@ export default function BiografiaPage() {
           </div>
         </Reveal>
 
-        <div className="mt-12 grid gap-10 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.4fr)] lg:gap-14">
+        <div className="mt-12 grid gap-10 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1.3fr)] lg:gap-14">
           <Reveal>
             <div role="img" aria-label={bio.portraitAlt}>
               {bio.portrait ? (
@@ -49,7 +49,7 @@ export default function BiografiaPage() {
                     src={bio.portrait}
                     alt={bio.portraitAlt}
                     fill
-                    sizes="(max-width: 1024px) 100vw, 40vw"
+                    sizes="(max-width: 1024px) 100vw, 50vw"
                     className="object-cover"
                   />
                 </div>

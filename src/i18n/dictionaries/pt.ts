@@ -15,6 +15,7 @@ const pt: Dictionary = {
     { label: "Vídeos", href: "#videos" },
     { label: "Parceiros", href: "#parceiros" },
     { label: "Eventos", href: "#eventos" },
+    { label: "Loja", href: "/loja" },
     { label: "Contacto", href: "#contacto" },
   ],
   hero: {
@@ -228,6 +229,77 @@ const pt: Dictionary = {
       },
     ],
   },
+  store: {
+    eyebrow: "Loja oficial",
+    title: "Loja",
+    subtitle: "Merchandise oficial e bilhetes para os próximos espetáculos",
+    orderLabel: "Encomendar",
+    orderMessage: "Olá! Gostaria de encomendar: {product} — {price}.",
+    orderNote:
+      "As encomendas são feitas manualmente pelo WhatsApp ou e-mail. Pagamento e entrega combinados diretamente com a equipa.",
+    tabs: [
+      { value: "all", label: "Tudo" },
+      { value: "merch", label: "Merchandise" },
+      { value: "tickets", label: "Bilhetes" },
+    ],
+    products: [
+      {
+        id: "tshirt",
+        name: "T-shirt Oficial LH",
+        description:
+          "T-shirt oficial com estampa Laura Humba. Algodão, do S ao XXL.",
+        price: 15000,
+        category: "merch",
+        meta: "S · M · L · XL · XXL",
+        badge: "Novo",
+        accent: "#d6a63e",
+      },
+      {
+        id: "cap",
+        name: "Boné LH",
+        description: "Boné ajustável com bordado do monograma LH.",
+        price: 10000,
+        category: "merch",
+        accent: "#b45309",
+      },
+      {
+        id: "poster",
+        name: "Poster Autografado",
+        description: "Poster A3 assinado à mão pela Laura. Edição limitada.",
+        price: 7500,
+        category: "merch",
+        badge: "Edição limitada",
+        accent: "#7c3aed",
+      },
+      {
+        id: "ticket-luanda",
+        name: "Show Especial – Luanda",
+        description: "Entrada para o Show Especial em Luanda.",
+        price: 10000,
+        category: "tickets",
+        meta: "20 Dez 2026 · Palco Principal",
+        accent: "#1d4ed8",
+      },
+      {
+        id: "ticket-benguela",
+        name: "Festival de Música – Benguela",
+        description: "Entrada para o Festival de Música em Benguela.",
+        price: 15000,
+        category: "tickets",
+        meta: "27 Dez 2026 · Arena do Mar",
+        accent: "#6d28d9",
+      },
+      {
+        id: "ticket-talatona",
+        name: "Réveillon – Talatona",
+        description: "Entrada para o Réveillon em Talatona.",
+        price: 35000,
+        category: "tickets",
+        meta: "31 Dez 2026 · Centro de Convenções",
+        accent: "#ea580c",
+      },
+    ],
+  },
   contact: {
     title: "Contrate-me",
     subtitle: "Para shows, eventos, publicidade e parcerias",
@@ -316,6 +388,9 @@ const pt: Dictionary = {
     homeDescription:
       "Site oficial da cantora angolana Laura Humba. Música, emoção e identidade de Luanda para o mundo.",
     bioTitle: "Biografia",
+    storeTitle: "Loja",
+    storeDescription:
+      "Merchandise oficial de Laura Humba e bilhetes para os próximos espetáculos. Encomendas manuais por WhatsApp ou e-mail.",
     bioDescription:
       "Conheça a história de Laura Humba, cantora angolana de Luanda que leva a música angolana para o mundo com talento e voz única.",
     keywords: [

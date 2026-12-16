@@ -8,9 +8,19 @@ export function Footer() {
   const rights = siteContent.footer.rights;
 
   return (
-    <footer className="relative border-t border-line bg-surface/60">
+    <footer className="relative overflow-hidden border-t border-line bg-surface/60">
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 bg-cover bg-center"
+        style={{ backgroundImage: "url(/imagens/imagem-03.jpeg)" }}
+      />
+      <div aria-hidden="true" className="absolute inset-0 bg-black/65" />
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 bg-gradient-to-b from-black/45 via-black/15 to-black/75"
+      />
       <div className="absolute inset-x-0 top-0 h-px hairline-gold" />
-      <div className="container-x flex flex-col items-center gap-8 py-12">
+      <div className="container-x relative flex flex-col items-center gap-8 py-12">
         <Link
           href="/#inicio"
           className="flex flex-col items-center gap-3"

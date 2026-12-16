@@ -44,6 +44,8 @@ export type Dictionary = SiteContent & {
     homeDescription: string;
     bioTitle: string;
     bioDescription: string;
+    storeTitle: string;
+    storeDescription: string;
     keywords: string[];
   };
 };

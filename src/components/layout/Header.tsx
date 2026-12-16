@@ -17,7 +17,12 @@ export function Header() {
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState("#inicio");
 
-  const navHref = (href: string) => (isHome ? href : `/${href}`);
+  const navHref = (href: string) =>
+    href.startsWith("/") || href.startsWith("http")
+      ? href
+      : isHome
+        ? href
+        : `/${href}`;
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -83,11 +88,13 @@ export function Header() {
         </Link>
 
         <nav
-          className="ml-6 mr-auto hidden items-center gap-1 lg:flex xl:ml-12"
+          className="ml-6 mr-auto hidden items-center gap-1 xl:flex xl:ml-12"
           aria-label="Principal"
         >
           {siteContent.nav.map((item) => {
-            const isActive = active === item.href;
+            const isActive =
+              active === item.href ||
+              (item.href.startsWith("/") && pathname.startsWith(item.href));
             return (
               <Link
                 key={item.href}
@@ -107,7 +114,7 @@ export function Header() {
           })}
         </nav>
 
-        <div className="hidden flex-col items-end gap-3 lg:flex">
+        <div className="hidden flex-col items-end gap-3 xl:flex">
           <div className="flex items-center gap-4">
             {siteConfig.socials.slice(0, 5).map((social) => (
               <a
@@ -133,7 +140,7 @@ export function Header() {
 
         <button
           type="button"
-          className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-gold/50 text-gold-light lg:hidden"
+          className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-gold/50 text-gold-light xl:hidden"
           aria-expanded={open}
           aria-controls="mobile-menu"
           aria-label={open ? "Fechar menu" : "Abrir menu"}
@@ -145,7 +152,7 @@ export function Header() {
 
       <div
         id="mobile-menu"
-        className={`overflow-hidden border-t border-line bg-ink/98 transition-[max-height,opacity] duration-300 lg:hidden ${
+        className={`overflow-hidden border-t border-line bg-ink/98 transition-[max-height,opacity] duration-300 xl:hidden ${
           open ? "max-h-[calc(100dvh-6rem)] opacity-100" : "max-h-0 opacity-0"
         }`}
       >
@@ -159,7 +166,8 @@ export function Header() {
               href={navHref(item.href)}
               onClick={() => setOpen(false)}
               className={`rounded-lg px-4 py-3 text-base font-medium transition-colors ${
-                active === item.href
+                active === item.href ||
+                (item.href.startsWith("/") && pathname.startsWith(item.href))
                   ? "bg-gold/10 text-gold-light"
                   : "text-white/90 hover:bg-white/5 hover:text-gold-light"
               }`}

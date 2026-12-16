@@ -1,8 +1,8 @@
 import { Music2, Play, Trophy } from "lucide-react";
+import Image from "next/image";
 import { siteContent } from "@/lib/content";
 import type { StatIcon } from "@/lib/types";
 import { Button } from "@/components/ui/Button";
-import { MediaPlaceholder } from "@/components/ui/MediaPlaceholder";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 
@@ -29,7 +29,7 @@ export function BiographySection() {
       <div aria-hidden="true" className="hairline-gold absolute inset-x-0 bottom-0 h-px" />
 
       <div className="container-x">
-        <div className="grid gap-10 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.35fr)_auto_auto] lg:items-center lg:gap-8 xl:gap-14">
+        <div className="grid gap-10 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1.2fr)_auto_auto] lg:items-center lg:gap-8 xl:gap-14">
           <Reveal className="relative">
             <div
               aria-hidden="true"
@@ -39,12 +39,18 @@ export function BiographySection() {
                   "radial-gradient(circle, rgba(214, 166, 62, 0.22), rgba(214, 166, 62, 0) 70%)",
               }}
             />
-            <div role="img" aria-label={bio.portraitAlt} className="relative">
-              <MediaPlaceholder
-                label="Retrato"
-                monogram={siteContent.brand.monogram}
-                aspect="aspect-[4/5]"
-                className="rounded-2xl"
+            <div
+              role="img"
+              aria-label={bio.portraitAlt}
+              className="relative aspect-[1027/1449] overflow-hidden rounded-2xl border border-line bg-surface"
+            >
+              <Image
+                src={bio.portrait ?? "/imagens/imagem-01.jpeg"}
+                alt={bio.portraitAlt}
+                fill
+                priority
+                sizes="(max-width: 1024px) 92vw, 520px"
+                className="object-cover object-top"
               />
             </div>
           </Reveal>

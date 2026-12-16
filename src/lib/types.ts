@@ -55,6 +55,7 @@ export type GalleryItem = {
   alt: string;
   caption?: string;
   accent: string;
+  ratio?: string;
 };
 
 export type Partner = {
@@ -73,6 +74,22 @@ export type EventItem = {
 };
 
 export type ContactPurpose = "contact" | "booking" | "partnership";
+
+export type StoreCategory = "merch" | "tickets";
+
+export type StoreProduct = {
+  id: string;
+  name: string;
+  description: string;
+  price: number;
+  category: StoreCategory;
+  meta?: string;
+  badge?: string;
+  accent?: string;
+  image?: string;
+};
+
+export type StoreTab = { value: "all" | StoreCategory; label: string };
 
 export type ContactDetails = {
   phone?: string;
@@ -139,6 +156,16 @@ export type SiteContent = {
     title: string;
     subtitle: string;
     items: EventItem[];
+  };
+  store: {
+    eyebrow: string;
+    title: string;
+    subtitle: string;
+    orderLabel: string;
+    orderMessage: string;
+    orderNote: string;
+    tabs: StoreTab[];
+    products: StoreProduct[];
   };
   contact: {
     title: string;

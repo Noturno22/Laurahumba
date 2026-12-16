@@ -1,18 +1,28 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import Image from "next/image";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import { siteContent } from "@/lib/content";
 import type { GalleryItem } from "@/lib/types";
 import { Button } from "@/components/ui/Button";
+import { Carousel } from "@/components/ui/Carousel";
 import { MediaPlaceholder } from "@/components/ui/MediaPlaceholder";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 
 const { gallery } = siteContent;
 
-function GalleryMedia({ item, sizes }: { item: GalleryItem; sizes: string }) {
+function GalleryMedia({
+  item,
+  sizes,
+  fit = "cover",
+}: {
+  item: GalleryItem;
+  sizes: string;
+  fit?: "cover" | "contain";
+}) {
   if (item.src) {
     return (
       <Image
@@ -20,7 +30,7 @@ function GalleryMedia({ item, sizes }: { item: GalleryItem; sizes: string }) {
         alt={item.alt}
         fill
         sizes={sizes}
-        className="object-cover"
+        className={fit === "contain" ? "object-contain" : "object-cover"}
       />
     );
   }
@@ -82,19 +92,20 @@ export function GallerySection() {
       </Reveal>
 
       <Reveal delay={0.08}>
-        <div className="grid grid-cols-2 gap-3 sm:gap-4">
+        <Carousel ariaLabel={gallery.title} className="-mx-1 px-1">
           {gallery.items.map((item, itemIndex) => (
             <button
               key={`${item.alt}-${itemIndex}`}
               type="button"
               onClick={() => setIndex(itemIndex)}
               aria-label={`Abrir imagem: ${item.caption ?? item.alt}`}
-              className="group relative aspect-[4/3] overflow-hidden rounded-xl border border-line transition hover:ring-2 hover:ring-gold/60"
+              className="group relative w-[74%] shrink-0 snap-start self-start overflow-hidden rounded-xl border border-line bg-surface transition hover:ring-2 hover:ring-gold/60 sm:w-[44%] lg:w-[30%] xl:w-[23%]"
+              style={{ aspectRatio: item.ratio ?? "4 / 3" }}
             >
               <span className="absolute inset-0 block transition-transform duration-500 group-hover:scale-[1.02]">
                 <GalleryMedia
                   item={item}
-                  sizes="(max-width: 640px) 50vw, (max-width: 768px) 33vw, 33vw"
+                  sizes="(max-width: 640px) 74vw, (max-width: 1024px) 30vw, 23vw"
                 />
               </span>
               {item.caption ? (
@@ -104,65 +115,69 @@ export function GallerySection() {
               ) : null}
             </button>
           ))}
-        </div>
+        </Carousel>
       </Reveal>
 
-      {index !== null && active ? (
-        <div
-          className="fixed inset-0 z-[60] flex items-center justify-center bg-black/95 p-4"
-          role="dialog"
-          aria-modal="true"
-          aria-label="Galeria de imagens"
-          onClick={() => setIndex(null)}
-        >
-          <div
-            className="flex w-full max-w-5xl flex-col gap-4"
-            onClick={(event) => event.stopPropagation()}
-          >
-            <div className="flex items-center justify-between gap-4">
-              <span className="text-xs font-semibold uppercase tracking-widest text-gold">
-                {index + 1} / {total}
-              </span>
-              <button
-                ref={closeButtonRef}
-                type="button"
-                onClick={() => setIndex(null)}
-                aria-label="Fechar"
-                className="rounded-full border border-white/20 bg-black/60 p-2 text-white transition hover:text-gold"
+      {index !== null && active
+        ? createPortal(
+            <div
+              className="fixed inset-0 z-[60] flex items-center justify-center overflow-y-auto bg-black/95 p-4 py-8 sm:p-6"
+              role="dialog"
+              aria-modal="true"
+              aria-label="Galeria de imagens"
+              onClick={() => setIndex(null)}
+            >
+              <div
+                className="my-auto flex w-full max-w-5xl flex-col gap-3 sm:gap-4"
+                onClick={(event) => event.stopPropagation()}
               >
-                <X className="h-5 w-5" aria-hidden="true" />
-              </button>
-            </div>
-            <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl border border-line bg-surface sm:aspect-video">
-              <GalleryMedia
-                item={active}
-                sizes="(max-width: 640px) 92vw, (max-width: 1024px) 80vw, 64rem"
-              />
-            </div>
-            <div className="flex items-center gap-4">
-              <button
-                type="button"
-                onClick={() => step(-1)}
-                aria-label="Anterior"
-                className="shrink-0 rounded-full border border-line bg-surface/80 p-2.5 text-gold transition hover:border-gold/60 hover:text-gold-light"
-              >
-                <ChevronLeft className="h-5 w-5" aria-hidden="true" />
-              </button>
-              <p className="min-w-0 flex-1 text-center text-sm text-muted">
-                {active.caption ?? active.alt}
-              </p>
-              <button
-                type="button"
-                onClick={() => step(1)}
-                aria-label="Seguinte"
-                className="shrink-0 rounded-full border border-line bg-surface/80 p-2.5 text-gold transition hover:border-gold/60 hover:text-gold-light"
-              >
-                <ChevronRight className="h-5 w-5" aria-hidden="true" />
-              </button>
-            </div>
-          </div>
-        </div>
-      ) : null}
+                <div className="flex items-center justify-between gap-4">
+                  <span className="text-xs font-semibold uppercase tracking-widest text-gold">
+                    {index + 1} / {total}
+                  </span>
+                  <button
+                    ref={closeButtonRef}
+                    type="button"
+                    onClick={() => setIndex(null)}
+                    aria-label="Fechar"
+                    className="rounded-full border border-white/20 bg-black/60 p-2 text-white transition hover:text-gold"
+                  >
+                    <X className="h-5 w-5" aria-hidden="true" />
+                  </button>
+                </div>
+                <div className="relative h-[55vh] max-h-[620px] w-full overflow-hidden rounded-2xl border border-line bg-black sm:h-[62vh]">
+                  <GalleryMedia
+                    item={active}
+                    fit="contain"
+                    sizes="(max-width: 640px) 92vw, (max-width: 1024px) 80vw, 64rem"
+                  />
+                </div>
+                <div className="flex items-center gap-3 sm:gap-4">
+                  <button
+                    type="button"
+                    onClick={() => step(-1)}
+                    aria-label="Anterior"
+                    className="shrink-0 rounded-full border border-line bg-surface/80 p-2.5 text-gold transition hover:border-gold/60 hover:text-gold-light"
+                  >
+                    <ChevronLeft className="h-5 w-5" aria-hidden="true" />
+                  </button>
+                  <p className="min-w-0 flex-1 text-center text-xs text-muted sm:text-sm">
+                    {active.caption ?? active.alt}
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => step(1)}
+                    aria-label="Seguinte"
+                    className="shrink-0 rounded-full border border-line bg-surface/80 p-2.5 text-gold transition hover:border-gold/60 hover:text-gold-light"
+                  >
+                    <ChevronRight className="h-5 w-5" aria-hidden="true" />
+                  </button>
+                </div>
+              </div>
+            </div>,
+            document.body,
+          )
+        : null}
     </section>
   );
 }

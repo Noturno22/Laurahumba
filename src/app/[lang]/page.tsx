@@ -41,24 +41,16 @@ export default function Home() {
       <BiographySection />
       <DiscographySection />
       <div className="border-t border-line/60 bg-surface/30 py-20 sm:py-24 lg:py-28">
-        <div className="container-x grid items-start gap-5 lg:grid-cols-12 lg:gap-6">
-          <div className="lg:col-span-7">
-            <VideosSection />
-          </div>
-          <div className="lg:col-span-5">
-            <GallerySection />
-          </div>
+        <div className="container-x flex flex-col gap-5 lg:gap-6">
+          <VideosSection />
+          <GallerySection />
         </div>
       </div>
       <PartnersSection />
       <div className="py-20 sm:py-24 lg:py-28">
-        <div className="container-x grid items-start gap-5 lg:grid-cols-12 lg:gap-6">
-          <div className="lg:col-span-5">
-            <EventsSection />
-          </div>
-          <div className="lg:col-span-7">
-            <ContactSection />
-          </div>
+        <div className="container-x flex flex-col gap-5 lg:gap-6">
+          <EventsSection />
+          <ContactSection />
         </div>
       </div>
     </>

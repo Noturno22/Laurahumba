@@ -1,4 +1,3 @@
-import Image from "next/image";
 import { Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import { siteConfig } from "@/lib/config";
 import { siteContent } from "@/lib/content";
@@ -19,12 +18,26 @@ export function ContactSection() {
   const { details } = contact;
 
   return (
-    <section id="contacto" className="flex flex-col gap-8 rounded-3xl border border-line/60 bg-surface/40 p-5 backdrop-blur-sm sm:p-7">
-      <Reveal>
+    <section
+      id="contacto"
+      className="relative flex flex-col gap-8 overflow-hidden rounded-3xl border border-line/60 bg-surface/40 p-5 backdrop-blur-sm sm:p-7"
+    >
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 bg-cover bg-center"
+        style={{ backgroundImage: "url(/imagens/imagem-05.jpeg)" }}
+      />
+      <div aria-hidden="true" className="absolute inset-0 bg-black/65" />
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 bg-gradient-to-b from-black/45 via-black/15 to-black/75"
+      />
+
+      <Reveal className="relative">
         <SectionHeading title={contact.title} subtitle={contact.subtitle} />
       </Reveal>
 
-      <div className="grid items-start gap-8 lg:grid-cols-[1fr_auto_1.2fr] lg:gap-10">
+      <div className="relative grid items-start gap-8 lg:grid-cols-[1fr_1.2fr] lg:gap-10">
         <Reveal delay={0.08} className="flex flex-col gap-4">
           {details.phone && details.phoneHref ? (
             <a href={details.phoneHref} className={rowClass}>
@@ -80,19 +93,6 @@ export function ContactSection() {
               <span>WhatsApp</span>
             </a>
           ) : null}
-        </Reveal>
-
-        <Reveal delay={0.12} className="hidden lg:block">
-          <div className="relative h-80 w-56 overflow-hidden rounded-2xl border border-line xl:h-96 xl:w-64">
-            <Image
-              src="/hero.png"
-              alt={siteContent.brand.name}
-              fill
-              sizes="(max-width: 1024px) 0vw, 224px"
-              className="object-cover object-top"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-ink/60 via-transparent to-transparent" />
-          </div>
         </Reveal>
 
         <Reveal delay={0.16}>
