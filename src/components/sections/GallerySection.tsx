@@ -99,10 +99,9 @@ export function GallerySection() {
               type="button"
               onClick={() => setIndex(itemIndex)}
               aria-label={`Abrir imagem: ${item.caption ?? item.alt}`}
-              className="group relative w-[74%] shrink-0 snap-start self-start overflow-hidden rounded-xl border border-line bg-surface transition hover:ring-2 hover:ring-gold/60 sm:w-[44%] lg:w-[30%] xl:w-[23%]"
-              style={{ aspectRatio: item.ratio ?? "4 / 3" }}
+              className="group relative aspect-[4/3] w-[74%] shrink-0 snap-start self-start overflow-hidden rounded-xl border border-line bg-surface transition hover:ring-2 hover:ring-gold/60 sm:w-[44%] lg:w-[30%] xl:w-[23%]"
             >
-              <span className="absolute inset-0 block transition-transform duration-500 group-hover:scale-[1.02]">
+              <span className="absolute inset-0 block transition-transform duration-700 ease-out group-hover:scale-110">
                 <GalleryMedia
                   item={item}
                   sizes="(max-width: 640px) 74vw, (max-width: 1024px) 30vw, 23vw"

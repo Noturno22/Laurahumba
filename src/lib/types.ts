@@ -111,6 +111,7 @@ export type SiteContent = {
     titleLine1: string;
     titleLine2: string;
     scriptLine: string;
+    scriptLines?: string[];
     lead: string;
     primaryCta: { label: string; href: string };
     secondaryCta: { label: string; href: string };

@@ -1,4 +1,7 @@
+"use client";
+
 import Image from "next/image";
+import { useEffect, useState } from "react";
 import { siteContent } from "@/lib/content";
 import { Button } from "@/components/ui/Button";
 import { Reveal } from "@/components/ui/Reveal";
@@ -28,9 +31,25 @@ export function HeroSection() {
         hero.portrait,
         "/imagens/imagem-08.jpeg",
         "/imagens/imagem-07.jpeg",
-        "/imagens/imagem-05.jpeg",
+        "/imagens/imagem-11.jpeg",
       ]
     : [];
+
+  const scriptLines = hero.scriptLines?.length
+    ? hero.scriptLines
+    : [hero.scriptLine];
+
+  const [slide, setSlide] = useState(0);
+
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      return;
+    }
+    const id = window.setInterval(() => {
+      setSlide((s) => (s + 1) % scriptLines.length);
+    }, 6000);
+    return () => window.clearInterval(id);
+  }, [scriptLines.length]);
 
   return (
     <section
@@ -45,33 +64,58 @@ export function HeroSection() {
       />
 
       {heroImages.length ? (
-        <div aria-hidden="true" className="absolute inset-y-0 right-0 w-full lg:w-[70%]">
-          <div className="absolute inset-0">
-            {heroImages.map((src, i) => (
+        <>
+          <div aria-hidden="true" className="absolute inset-0">
+            <div
+              className="hero-rotator__img hero-rotator__lead absolute inset-0"
+              style={{
+                animation: "hero-image-cycle 24s ease-in-out 0s infinite both",
+              }}
+            >
+              <Image
+                src={heroImages[0]}
+                alt=""
+                fill
+                priority
+                sizes="100vw"
+                className="object-cover object-[center_15%]"
+              />
+              <div
+                className="absolute inset-0"
+                style={{ backgroundImage: photoFade }}
+              />
+              <div className="absolute inset-0 bg-ink/60 lg:hidden" />
+            </div>
+          </div>
+
+          <div
+            aria-hidden="true"
+            className="absolute inset-y-0 right-0 w-full lg:w-[70%]"
+          >
+            {heroImages.slice(1).map((src, i) => (
               <div
                 key={src}
                 className="hero-rotator__img absolute inset-0"
                 style={{
-                  animation: `hero-image-cycle 24s ease-in-out ${i * 6}s infinite both`,
+                  animation: `hero-image-cycle 24s ease-in-out ${(i + 1) * 6}s infinite both`,
                 }}
               >
                 <Image
                   src={src}
                   alt=""
                   fill
-                  priority={i === 0}
                   sizes="(max-width: 1024px) 100vw, 70vw"
                   className="object-cover object-[center_15%]"
                 />
+                <div
+                  className="absolute inset-0"
+                  style={{ backgroundImage: photoFade }}
+                />
+                <div className="absolute inset-0 bg-ink/60 lg:hidden" />
               </div>
             ))}
           </div>
-          <div
-            className="absolute inset-0"
-            style={{ backgroundImage: photoFade }}
-          />
-          <div className="absolute inset-0 bg-ink/60 lg:hidden" />
-        </div>
+        </>
       ) : null}
 
       <div
@@ -93,8 +137,12 @@ export function HeroSection() {
           </Reveal>
 
           <Reveal delay={0.15}>
-            <p className="font-script text-4xl text-gold-light sm:text-5xl">
-              {hero.scriptLine}
+            <p
+              key={slide}
+              className="font-script text-4xl text-gold-light sm:text-5xl"
+              style={{ animation: "hero-caption-in 0.6s ease-out both" }}
+            >
+              {scriptLines[slide]}
             </p>
           </Reveal>
 
