@@ -55,7 +55,6 @@ export type GalleryItem = {
   alt: string;
   caption?: string;
   accent: string;
-  ratio?: string;
 };
 
 export type Partner = {
@@ -186,6 +185,13 @@ export type SiteContent = {
         eventType: string;
         eventDate: string;
         location: string;
+      };
+      errors: {
+        name: string;
+        email: string;
+        subject: string;
+        message: string;
+        required: string;
       };
     };
   };

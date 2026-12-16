@@ -38,6 +38,7 @@ export type Dictionary = SiteContent & {
     notFoundBody: string;
     notFoundHome: string;
     langLabel: string;
+    albumCover: string;
   };
   meta: {
     homeTitle: string;

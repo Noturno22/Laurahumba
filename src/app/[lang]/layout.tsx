@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Great_Vibes, Inter, Playfair_Display } from "next/font/google";
 import { notFound } from "next/navigation";
 import { siteConfig } from "@/lib/config";
-import { locales, isLocale, type Locale } from "@/i18n/config";
+import { locales, isLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/get-dictionary";
 import { ContentProvider } from "@/i18n/provider";
 import { Header } from "@/components/layout/Header";

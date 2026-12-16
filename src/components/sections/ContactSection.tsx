@@ -1,12 +1,12 @@
+"use client";
+
 import { Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import { siteConfig } from "@/lib/config";
-import { siteContent } from "@/lib/content";
+import { useContent } from "@/i18n/provider";
 import { BrandIcon } from "@/components/icons/BrandIcon";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { ContactForm } from "./ContactForm";
-
-const { contact } = siteContent;
 
 const rowClass =
   "group flex items-center gap-4 text-sm text-muted transition hover:text-gold-light sm:text-base";
@@ -15,6 +15,8 @@ const iconClass =
   "flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-gold/30 bg-gold/10 text-gold transition group-hover:border-gold/60";
 
 export function ContactSection() {
+  const { dict } = useContent();
+  const { contact } = dict;
   const { details } = contact;
 
   return (

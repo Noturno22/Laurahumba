@@ -1,12 +1,15 @@
+"use client";
+
 import Image from "next/image";
-import { siteContent } from "@/lib/content";
+import { useContent } from "@/i18n/provider";
 import { Button } from "@/components/ui/Button";
 import { MediaPlaceholder } from "@/components/ui/MediaPlaceholder";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 
 export function DiscographySection() {
-  const { discography } = siteContent;
+  const { dict } = useContent();
+  const { discography } = dict;
 
   return (
     <section
@@ -32,7 +35,7 @@ export function DiscographySection() {
                   <div className="relative aspect-square overflow-hidden rounded-xl ring-1 ring-transparent transition duration-300 group-hover:-translate-y-1 group-hover:ring-gold/50">
                     <Image
                       src={album.cover}
-                      alt={`Capa de ${album.title}`}
+                      alt={dict.ui.albumCover.replace("{title}", album.title)}
                       fill
                       sizes="(max-width: 640px) 44vw, 208px"
                       className="object-cover"
@@ -41,7 +44,7 @@ export function DiscographySection() {
                 ) : (
                   <MediaPlaceholder
                     aspect="aspect-square"
-                    monogram={siteContent.brand.monogram}
+                    monogram={dict.brand.monogram}
                     accent={album.accent}
                     className="rounded-xl ring-1 ring-transparent transition duration-300 group-hover:-translate-y-1 group-hover:ring-gold/50"
                   />

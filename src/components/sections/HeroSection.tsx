@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useState } from "react";
-import { siteContent } from "@/lib/content";
+import { useContent } from "@/i18n/provider";
 import { Button } from "@/components/ui/Button";
 import { Reveal } from "@/components/ui/Reveal";
 
@@ -24,7 +24,8 @@ const cornerGlow =
   "radial-gradient(45% 130% at 92% 100%, rgba(244, 207, 118, 0.5), rgba(214, 166, 62, 0.12) 45%, transparent 70%)";
 
 export function HeroSection() {
-  const { hero } = siteContent;
+  const { dict } = useContent();
+  const { hero } = dict;
 
   const heroImages = hero.portrait
     ? [

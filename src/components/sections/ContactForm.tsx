@@ -4,9 +4,7 @@ import { useState } from "react";
 import type { ChangeEvent, FormEvent } from "react";
 import { CircleCheck } from "lucide-react";
 import { ButtonElement } from "@/components/ui/Button";
-import { siteContent } from "@/lib/content";
-
-const { form } = siteContent.contact;
+import { useContent } from "@/i18n/provider";
 
 type Status = "idle" | "loading" | "success" | "error";
 
@@ -42,6 +40,8 @@ const inputClass =
 const labelOf = (value: string) => value.replace(/\s*\*$/, "").trim();
 
 export function ContactForm() {
+  const { dict } = useContent();
+  const { form } = dict.contact;
   const [fields, setFields] = useState<Fields>(initialFields);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [status, setStatus] = useState<Status>("idle");

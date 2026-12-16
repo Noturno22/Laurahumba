@@ -1,6 +1,8 @@
+"use client";
+
 import { Music2, Play, Trophy } from "lucide-react";
 import Image from "next/image";
-import { siteContent } from "@/lib/content";
+import { useContent, useLocalizedHref } from "@/i18n/provider";
 import type { StatIcon } from "@/lib/types";
 import { Button } from "@/components/ui/Button";
 import { Reveal } from "@/components/ui/Reveal";
@@ -17,7 +19,9 @@ const waveHeights = Array.from({ length: 44 }, (_, i) =>
 );
 
 export function BiographySection() {
-  const { biography: bio } = siteContent;
+  const { dict } = useContent();
+  const href = useLocalizedHref();
+  const { biography: bio } = dict;
 
   return (
     <section
@@ -66,7 +70,7 @@ export function BiographySection() {
                 </p>
               ))}
             </div>
-            <Button variant="outline" href={bio.cta.href} className="mt-8">
+            <Button variant="outline" href={href(bio.cta.href)} className="mt-8">
               {bio.cta.label} <span aria-hidden="true">▸</span>
             </Button>
           </Reveal>

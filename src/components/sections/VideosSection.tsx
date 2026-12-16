@@ -4,14 +4,12 @@ import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import Image from "next/image";
 import { Play, X } from "lucide-react";
-import { siteContent } from "@/lib/content";
+import { useContent } from "@/i18n/provider";
 import { Button } from "@/components/ui/Button";
 import { Carousel } from "@/components/ui/Carousel";
 import { MediaPlaceholder } from "@/components/ui/MediaPlaceholder";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-
-const { videos } = siteContent;
 
 type ActiveVideo = { id: string; title: string };
 
@@ -59,6 +57,8 @@ function VideoThumb({
 }
 
 export function VideosSection() {
+  const { dict } = useContent();
+  const { videos } = dict;
   const [active, setActive] = useState<ActiveVideo | null>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
 
@@ -109,7 +109,7 @@ export function VideosSection() {
               featuredId &&
               setActive({ id: featuredId, title: videos.featured.title })
             }
-            aria-label={`Reproduzir ${videos.featured.title}`}
+            aria-label={`${dict.ui.playVideo}: ${videos.featured.title}`}
           >
             <VideoThumb
               id={featuredId}
@@ -182,7 +182,7 @@ export function VideosSection() {
                   ref={closeButtonRef}
                   type="button"
                   onClick={() => setActive(null)}
-                  aria-label="Fechar"
+                  aria-label={dict.ui.close}
                   className="absolute right-3 top-3 z-10 rounded-full border border-white/25 bg-black/70 p-2 text-white backdrop-blur transition hover:text-gold"
                 >
                   <X className="h-5 w-5" aria-hidden="true" />

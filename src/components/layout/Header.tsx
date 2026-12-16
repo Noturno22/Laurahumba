@@ -6,23 +6,19 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { HiMenu, HiX } from "react-icons/hi";
 import { siteConfig } from "@/lib/config";
-import { siteContent } from "@/lib/content";
+import { useContent, useLocalizedHref } from "@/i18n/provider";
 import { BrandIcon } from "@/components/icons/BrandIcon";
 import { Button } from "@/components/ui/Button";
+import { LanguageSwitcher } from "./LanguageSwitcher";
 
 export function Header() {
   const pathname = usePathname();
-  const isHome = pathname === "/";
+  const { dict, locale } = useContent();
+  const href = useLocalizedHref();
+  const isHome = pathname === `/${locale}`;
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState("#inicio");
-
-  const navHref = (href: string) =>
-    href.startsWith("/") || href.startsWith("http")
-      ? href
-      : isHome
-        ? href
-        : `/${href}`;
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -34,7 +30,7 @@ export function Header() {
   useEffect(() => {
     if (!isHome) return;
 
-    const ids = siteContent.nav.map((item) => item.href.slice(1));
+    const ids = dict.nav.map((item) => item.href.slice(1));
     const sections = ids
       .map((id) => document.getElementById(id))
       .filter((el): el is HTMLElement => Boolean(el));
@@ -53,7 +49,7 @@ export function Header() {
 
     sections.forEach((section) => observer.observe(section));
     return () => observer.disconnect();
-  }, [isHome]);
+  }, [isHome, dict, locale]);
 
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
@@ -61,6 +57,11 @@ export function Header() {
       document.body.style.overflow = "";
     };
   }, [open]);
+
+  const isSectionActive = (itemHref: string) =>
+    itemHref.startsWith("#")
+      ? active === itemHref
+      : pathname.startsWith(`/${locale}${itemHref}`);
 
   return (
     <header
@@ -72,14 +73,14 @@ export function Header() {
     >
       <div className="container-x flex h-24 items-center justify-between gap-4 lg:h-28">
         <Link
-          href={navHref("#inicio")}
+          href={href("#inicio")}
           className="group flex items-center"
-          aria-label={siteContent.brand.name}
+          aria-label={dict.brand.name}
           onClick={() => setOpen(false)}
         >
           <Image
-            src={siteContent.brand.logo}
-            alt={siteContent.brand.name}
+            src={dict.brand.logo}
+            alt={dict.brand.name}
             width={400}
             height={160}
             priority
@@ -89,16 +90,14 @@ export function Header() {
 
         <nav
           className="ml-6 mr-auto hidden items-center gap-1 xl:flex xl:ml-12"
-          aria-label="Principal"
+          aria-label={dict.ui.navPrimary}
         >
-          {siteContent.nav.map((item) => {
-            const isActive =
-              active === item.href ||
-              (item.href.startsWith("/") && pathname.startsWith(item.href));
+          {dict.nav.map((item) => {
+            const isActive = isSectionActive(item.href);
             return (
               <Link
                 key={item.href}
-                href={navHref(item.href)}
+                href={href(item.href)}
                 className={`relative px-3 py-2 text-sm font-medium transition-colors ${
                   isActive ? "text-gold-light" : "text-white/85 hover:text-gold-light"
                 }`}
@@ -115,7 +114,8 @@ export function Header() {
         </nav>
 
         <div className="hidden flex-col items-end gap-3 xl:flex">
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-3">
+            <LanguageSwitcher />
             {siteConfig.socials.slice(0, 5).map((social) => (
               <a
                 key={social.platform}
@@ -130,11 +130,11 @@ export function Header() {
             ))}
           </div>
           <Button
-            href={navHref(siteContent.hero.listenCta.href)}
+            href={href(dict.hero.listenCta.href)}
             variant="gold"
             className="px-5 py-2.5 text-sm font-semibold"
           >
-            {siteContent.hero.listenCta.label} <span aria-hidden="true">▶</span>
+            {dict.hero.listenCta.label} <span aria-hidden="true">▶</span>
           </Button>
         </div>
 
@@ -143,7 +143,7 @@ export function Header() {
           className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-gold/50 text-gold-light xl:hidden"
           aria-expanded={open}
           aria-controls="mobile-menu"
-          aria-label={open ? "Fechar menu" : "Abrir menu"}
+          aria-label={open ? dict.ui.closeMenu : dict.ui.openMenu}
           onClick={() => setOpen((value) => !value)}
         >
           {open ? <HiX className="h-6 w-6" /> : <HiMenu className="h-6 w-6" />}
@@ -158,16 +158,15 @@ export function Header() {
       >
         <nav
           className="container-x flex flex-col gap-1 py-4"
-          aria-label="Menu móvel"
+          aria-label={dict.ui.navMobile}
         >
-          {siteContent.nav.map((item) => (
+          {dict.nav.map((item) => (
             <Link
               key={item.href}
-              href={navHref(item.href)}
+              href={href(item.href)}
               onClick={() => setOpen(false)}
               className={`rounded-lg px-4 py-3 text-base font-medium transition-colors ${
-                active === item.href ||
-                (item.href.startsWith("/") && pathname.startsWith(item.href))
+                isSectionActive(item.href)
                   ? "bg-gold/10 text-gold-light"
                   : "text-white/90 hover:bg-white/5 hover:text-gold-light"
               }`}
@@ -175,7 +174,7 @@ export function Header() {
               {item.label}
             </Link>
           ))}
-          <div className="mt-4 flex items-center justify-between gap-4 border-t border-line pt-4">
+          <div className="mt-4 flex flex-wrap items-center justify-between gap-4 border-t border-line pt-4">
             <div className="flex items-center gap-4">
               {siteConfig.socials.map((social) => (
                 <a
@@ -191,14 +190,17 @@ export function Header() {
                 </a>
               ))}
             </div>
-            <Button
-              href={navHref(siteContent.hero.listenCta.href)}
-              variant="gold"
-              className="px-4 py-2.5 text-xs uppercase tracking-widest"
-              onClick={() => setOpen(false)}
-            >
-              {siteContent.hero.listenCta.label} <span aria-hidden="true">▶</span>
-            </Button>
+            <div className="flex items-center gap-3">
+              <LanguageSwitcher />
+              <Button
+                href={href(dict.hero.listenCta.href)}
+                variant="gold"
+                className="px-4 py-2.5 text-xs uppercase tracking-widest"
+                onClick={() => setOpen(false)}
+              >
+                {dict.hero.listenCta.label} <span aria-hidden="true">▶</span>
+              </Button>
+            </div>
           </div>
         </nav>
       </div>

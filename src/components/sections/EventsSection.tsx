@@ -1,10 +1,12 @@
+"use client";
+
 import { CalendarDays, MapPin } from "lucide-react";
-import { siteContent } from "@/lib/content";
+import { useContent } from "@/i18n/provider";
 import { Reveal } from "@/components/ui/Reveal";
 
-const { events } = siteContent;
-
 export function EventsSection() {
+  const { dict } = useContent();
+  const { events } = dict;
   const cardClass =
     "group flex flex-col gap-3 rounded-2xl border border-line/70 bg-ink/70 p-4 backdrop-blur-sm transition hover:border-gold/60 hover:bg-ink/85 sm:p-5";
 
@@ -41,8 +43,7 @@ export function EventsSection() {
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-5">
           {events.items.length === 0 ? (
             <div className="rounded-2xl border border-dashed border-line bg-ink/60 p-6 text-center text-xs text-muted sm:col-span-2 sm:text-sm lg:col-span-3">
-              Novas datas serão anunciadas em breve. Acompanhe o Instagram para
-              não perder nenhum show.
+              {dict.ui.eventsEmpty}
             </div>
           ) : null}
           {events.items.map((item, index) => (

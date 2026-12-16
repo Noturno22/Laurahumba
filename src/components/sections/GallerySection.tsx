@@ -4,15 +4,13 @@ import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import Image from "next/image";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
-import { siteContent } from "@/lib/content";
+import { useContent } from "@/i18n/provider";
 import type { GalleryItem } from "@/lib/types";
 import { Button } from "@/components/ui/Button";
 import { Carousel } from "@/components/ui/Carousel";
 import { MediaPlaceholder } from "@/components/ui/MediaPlaceholder";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-
-const { gallery } = siteContent;
 
 function GalleryMedia({
   item,
@@ -45,6 +43,8 @@ function GalleryMedia({
 }
 
 export function GallerySection() {
+  const { dict } = useContent();
+  const { gallery } = dict;
   const [index, setIndex] = useState<number | null>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const total = gallery.items.length;
@@ -98,7 +98,7 @@ export function GallerySection() {
               key={`${item.alt}-${itemIndex}`}
               type="button"
               onClick={() => setIndex(itemIndex)}
-              aria-label={`Abrir imagem: ${item.caption ?? item.alt}`}
+              aria-label={`${dict.ui.openImage}: ${item.caption ?? item.alt}`}
               className="group relative aspect-[4/3] w-[74%] shrink-0 snap-start self-start overflow-hidden rounded-xl border border-line bg-surface transition hover:ring-2 hover:ring-gold/60 sm:w-[44%] lg:w-[30%] xl:w-[23%]"
             >
               <span className="absolute inset-0 block transition-transform duration-700 ease-out group-hover:scale-110">
@@ -123,7 +123,7 @@ export function GallerySection() {
               className="fixed inset-0 z-[60] flex items-center justify-center overflow-y-auto bg-black/95 p-4 py-8 sm:p-6"
               role="dialog"
               aria-modal="true"
-              aria-label="Galeria de imagens"
+              aria-label={dict.ui.galleryLabel}
               onClick={() => setIndex(null)}
             >
               <div
@@ -138,7 +138,7 @@ export function GallerySection() {
                     ref={closeButtonRef}
                     type="button"
                     onClick={() => setIndex(null)}
-                    aria-label="Fechar"
+                    aria-label={dict.ui.close}
                     className="rounded-full border border-white/20 bg-black/60 p-2 text-white transition hover:text-gold"
                   >
                     <X className="h-5 w-5" aria-hidden="true" />
@@ -155,7 +155,7 @@ export function GallerySection() {
                   <button
                     type="button"
                     onClick={() => step(-1)}
-                    aria-label="Anterior"
+                    aria-label={dict.ui.prev}
                     className="shrink-0 rounded-full border border-line bg-surface/80 p-2.5 text-gold transition hover:border-gold/60 hover:text-gold-light"
                   >
                     <ChevronLeft className="h-5 w-5" aria-hidden="true" />
@@ -166,7 +166,7 @@ export function GallerySection() {
                   <button
                     type="button"
                     onClick={() => step(1)}
-                    aria-label="Seguinte"
+                    aria-label={dict.ui.next}
                     className="shrink-0 rounded-full border border-line bg-surface/80 p-2.5 text-gold transition hover:border-gold/60 hover:text-gold-light"
                   >
                     <ChevronRight className="h-5 w-5" aria-hidden="true" />

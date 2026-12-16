@@ -1,11 +1,15 @@
+"use client";
+
 import { Button } from "@/components/ui/Button";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { siteContent } from "@/lib/content";
-
-const { partners } = siteContent;
+import { useContent, useLocalizedHref } from "@/i18n/provider";
 
 export function PartnersSection() {
+  const { dict } = useContent();
+  const href = useLocalizedHref();
+  const { partners } = dict;
+
   return (
     <section
       id="parceiros"
@@ -23,7 +27,7 @@ export function PartnersSection() {
         <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.4fr)]">
           <Reveal>
             <SectionHeading title={partners.title} subtitle={partners.subtitle}>
-              <Button href={partners.cta.href} variant="outline">
+              <Button href={href(partners.cta.href)} variant="outline">
                 {partners.cta.label} ▸
               </Button>
             </SectionHeading>
@@ -31,8 +35,7 @@ export function PartnersSection() {
           <Reveal delay={0.1}>
             {partners.items.length === 0 ? (
               <p className="text-center text-sm leading-relaxed text-muted sm:text-base">
-                Em breve: marcas e projetos parceiros. Quer colaborar?
-                Fale connosco pelo formulário de contacto.
+                {dict.ui.partnersEmpty}
               </p>
             ) : (
               <div className="flex flex-wrap items-center justify-center gap-x-10 gap-y-6">
