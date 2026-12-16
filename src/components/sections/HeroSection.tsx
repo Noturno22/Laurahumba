@@ -23,6 +23,15 @@ const cornerGlow =
 export function HeroSection() {
   const { hero } = siteContent;
 
+  const heroImages = hero.portrait
+    ? [
+        hero.portrait,
+        "/imagens/imagem-08.jpeg",
+        "/imagens/imagem-07.jpeg",
+        "/imagens/imagem-05.jpeg",
+      ]
+    : [];
+
   return (
     <section
       id="inicio"
@@ -35,16 +44,28 @@ export function HeroSection() {
         style={{ backgroundImage: stageLights }}
       />
 
-      {hero.portrait ? (
+      {heroImages.length ? (
         <div aria-hidden="true" className="absolute inset-y-0 right-0 w-full lg:w-[70%]">
-          <Image
-            src={hero.portrait}
-            alt=""
-            fill
-            priority
-            sizes="(max-width: 1024px) 100vw, 70vw"
-            className="object-cover object-[center_15%]"
-          />
+          <div className="absolute inset-0">
+            {heroImages.map((src, i) => (
+              <div
+                key={src}
+                className="hero-rotator__img absolute inset-0"
+                style={{
+                  animation: `hero-image-cycle 24s ease-in-out ${i * 6}s infinite both`,
+                }}
+              >
+                <Image
+                  src={src}
+                  alt=""
+                  fill
+                  priority={i === 0}
+                  sizes="(max-width: 1024px) 100vw, 70vw"
+                  className="object-cover object-[center_15%]"
+                />
+              </div>
+            ))}
+          </div>
           <div
             className="absolute inset-0"
             style={{ backgroundImage: photoFade }}

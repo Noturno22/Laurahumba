@@ -30,7 +30,7 @@ const ln: Dictionary = {
       text: "Luanda bandami!",
       author: "Laura Humba",
     },
-    portrait: "/hero.png",
+    portrait: "/imagens/imagem-18.jpeg",
   },
   biography: {
     title: "Bokolo",

@@ -109,6 +109,24 @@ body {
   }
 }
 
+@keyframes hero-image-cycle {
+  0% {
+    opacity: 0;
+  }
+  4% {
+    opacity: 1;
+  }
+  25% {
+    opacity: 1;
+  }
+  29% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -120,5 +138,13 @@ body {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+
+  .hero-rotator__img {
+    animation: none !important;
+  }
+
+  .hero-rotator__img:not(:first-child) {
+    display: none !important;
   }
 }
