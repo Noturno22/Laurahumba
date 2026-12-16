@@ -138,16 +138,19 @@ export function Header() {
           </Button>
         </div>
 
-        <button
-          type="button"
-          className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-gold/50 text-gold-light xl:hidden"
-          aria-expanded={open}
-          aria-controls="mobile-menu"
-          aria-label={open ? dict.ui.closeMenu : dict.ui.openMenu}
-          onClick={() => setOpen((value) => !value)}
-        >
-          {open ? <HiX className="h-6 w-6" /> : <HiMenu className="h-6 w-6" />}
-        </button>
+        <div className="flex items-center gap-3 xl:hidden">
+          <LanguageSwitcher />
+          <button
+            type="button"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-gold/50 text-gold-light"
+            aria-expanded={open}
+            aria-controls="mobile-menu"
+            aria-label={open ? dict.ui.closeMenu : dict.ui.openMenu}
+            onClick={() => setOpen((value) => !value)}
+          >
+            {open ? <HiX className="h-5 w-5" /> : <HiMenu className="h-5 w-5" />}
+          </button>
+        </div>
       </div>
 
       <div
@@ -191,7 +194,6 @@ export function Header() {
               ))}
             </div>
             <div className="flex items-center gap-3">
-              <LanguageSwitcher />
               <Button
                 href={href(dict.hero.listenCta.href)}
                 variant="gold"
